@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <title>Mesazh + Letër Dashurie</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      background-color: #f0f8ff;
+      transition: all 0.5s ease;
+    }
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      background-color: #ff69b4;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      color: white;
+      margin: 8px;
+    }
+    button:hover {
+      background-color: #ff1493;
+    }
+    #mesazhi, #opsionet {
+      display: none;
+      margin-top: 20px;
+    }
+    #mesazhi img {
+      max-width: 200px;
+      border-radius: 15px;
+      display: block;
+      margin: 0 auto 15px;
+    }
+
+    /* Envelope styles */
+    .envelope-wrapper {
+      position: relative;
+      display: none; /* fillimisht e fshehur */
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    #envelope {
+      position: relative;
+      width: 280px;
+      height: 180px;
+      background-color: #90334c;
+      border-radius: 6px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      cursor: pointer;
+      overflow: hidden;
+      perspective: 800px;
+      margin: auto;
+    }
+
+    .front-pocket {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-color: #a9445a;
+      border-radius: 6px;
+    }
+
+    .letter {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      right: 20px;
+      background: #fff;
+      padding: 15px;
+      border-radius: 4px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+      transition: transform 0.6s ease;
+      z-index: 1;
+    }
+
+    .letter .words {
+      font-size: 16px;
+      margin: 8px 0;
+      text-align: center;
+    }
+
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 140px solid transparent;
+      border-right: 140px solid transparent;
+      border-bottom: 100px solid #b84c68;
+      transform-origin: top;
+      transition: transform 0.6s ease;
+      z-index: 2;
+    }
+
+    /* Animation for opening */
+    #envelope.open .flap {
+      transform: rotateX(180deg);
+    }
+
+    #envelope.open .letter {
+      transform: translateY(-100px);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Butoni kryesor -->
+  <button id="mainBtn">Do flasim pastaj ne telefon 🫠</button>
+  
+  <!-- Mesazhi dhe GIF -->
+  <div id="mesazhi">
+    Hey Krimineli i Portezes, do flasim në telefon pastaj 📞
+  </div>
+
+  <!-- Opsionet Po/Jo -->
+  <div id="opsionet">
+    <button id="poBtn">Po ✅</button>
+    <button id="joBtn">Jo ❌</button>
+  </div>
+
+  <!-- Letra romantike -->
+  <div class="envelope-wrapper" id="envelopeWrapper">
+    <div id="envelope" class="close" onclick="openLetter()">
+      <!-- front pocket -->
+      <div class="front-pocket"></div>
+      
+      <!-- letter inside -->
+      <div class="letter">
+        <div class="words line1">To: Alban ❤️</div>
+        <div class="words line2"></div>
+        <div class="words line3">Sometimes, when we talk, I feel like we’ve known each other in a past life. And if one day we stop talking, it will never be my fault. </div>
+      </div>
+      
+      <!-- top flap -->
+
+  <script>
+    const mainBtn = document.getElementById('mainBtn');
+    const mesazhi = document.getElementById('mesazhi');
+    const opsionet = document.getElementById('opsionet');
+    const envelopeWrapper = document.getElementById('envelopeWrapper');
+
+    mainBtn.addEventListener('click', () => {
+      mesazhi.style.display = 'block';
+      opsionet.style.display = 'block';
+      mainBtn.style.display = 'none';
+    });
+
+    document.getElementById('poBtn').addEventListener('click', () => {
+      mesazhi.style.display = 'none';
+      opsionet.style.display = 'none';
+      document.body.style.background = "#f8e8ec";
+      envelopeWrapper.style.display = 'flex'; // shfaq zarfin
+    });
+
+    document.getElementById('joBtn').addEventListener('click', () => {
+      alert("Si zgjodhe jo mor☹️🤨 He  zgjith shpejt Po");
+    });
+
+    function openLetter() {
+      document.getElementById("envelope").classList.toggle("open");
+    }
+  </script>
+</body>
+</html>
